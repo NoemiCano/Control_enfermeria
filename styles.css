@@ -1,0 +1,184 @@
+body {
+    background: #111;
+    color: #ddd;
+    font-family: 'Courier New', monospace;
+    margin: 1.5rem;
+}
+
+h1 {
+    font-size: 1.3rem;
+    margin: 0 0 1rem;
+}
+
+.central {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.habitaciones {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 220px;
+}
+
+.tarjeta {
+    background: #1b1b1b;
+    border: 2px solid #333;
+    border-radius: 8px;
+    padding: 0.5rem 0.7rem;
+    cursor: pointer;
+}
+
+.tarjeta.seleccionada {
+    border-color: #00ff66;
+}
+
+.tarjeta.alarma {
+    border-color: #ff3333;
+    animation: parpadeo-borde 0.8s infinite;
+}
+
+@keyframes parpadeo-borde {
+    50% { border-color: #330000; }
+}
+
+.tarjeta .hab {
+    font-weight: bold;
+}
+
+.tarjeta .nombre {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+.tarjeta .mini {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.3rem;
+}
+
+.cabecera-paciente {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+select {
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 0.4rem;
+    background: #222;
+    color: #ddd;
+    border: 1px solid #444;
+    border-radius: 6px;
+}
+
+.datos-paciente {
+    color: #999;
+}
+
+.monitor {
+    display: flex;
+    gap: 1rem;
+    background: #000;
+    border: 3px solid #333;
+    border-radius: 12px;
+    padding: 1rem;
+    width: fit-content;
+}
+
+.ondas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.etiqueta-onda {
+    font-size: 0.8rem;
+}
+
+canvas {
+    background: #000;
+    display: block;
+}
+
+.valores {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 190px;
+}
+
+.valor {
+    border: 1px solid #222;
+    padding: 0.4rem 0.6rem;
+}
+
+.valor .titulo {
+    font-size: 0.8rem;
+}
+
+.valor .numero {
+    font-size: 3rem;
+    font-weight: bold;
+    text-align: right;
+}
+
+.valor .numero.pequeno {
+    font-size: 2rem;
+}
+
+.valor .unidad {
+    font-size: 0.8rem;
+    text-align: right;
+}
+
+.fc { color: #00ff66; }
+.spo2 { color: #00e5ff; }
+.pni { color: #ffffff; }
+.temp { color: #ffd400; }
+
+#corazon {
+    opacity: 0.2;
+    transition: opacity 0.1s;
+}
+
+#corazon.latido {
+    opacity: 1;
+}
+
+.alarma .numero,
+.alarma-valor {
+    color: #ff3333;
+    animation: parpadeo 0.8s infinite;
+}
+
+@keyframes parpadeo {
+    50% { opacity: 0.2; }
+}
+
+.controles {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+button {
+    font-family: inherit;
+    padding: 0.5rem 1rem;
+    background: #222;
+    color: #ddd;
+    border: 1px solid #444;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button.activo {
+    background: #2a5;
+    color: #000;
+}

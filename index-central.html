@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de enfermería - Planta 2 (simulado)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Control de enfermería · Planta 2</h1>
+  <div class="central">
+    <!-- Columna con todas las habitaciones (se rellena desde JS) -->
+    <div class="habitaciones" id="listaHabitaciones"></div>
+
+    <div>
+      <div class="cabecera-paciente">
+        <select id="selectorPaciente"></select>
+        <span class="datos-paciente" id="datosPaciente"></span>
+      </div>
+
+      <div class="monitor">
+        <div class="ondas">
+          <div class="etiqueta-onda fc">II &nbsp;ECG</div>
+          <canvas id="canvasEcg" width="650" height="160"></canvas>
+          <div class="etiqueta-onda spo2">Pleth</div>
+          <canvas id="canvasPleth" width="650" height="110"></canvas>
+        </div>
+
+        <div class="valores">
+          <div class="valor fc" id="cajaFc">
+            <div class="titulo">FC <span id="corazon">♥</span></div>
+            <div class="numero" id="valorFc">--</div>
+            <div class="unidad">lpm</div>
+          </div>
+          <div class="valor spo2" id="cajaSpo2">
+            <div class="titulo">SpO₂</div>
+            <div class="numero" id="valorSpo2">--</div>
+            <div class="unidad">%</div>
+          </div>
+          <div class="valor pni" id="cajaPni">
+            <div class="titulo">PNI</div>
+            <div class="numero pequeno" id="valorPni">--/--</div>
+            <div class="unidad">mmHg</div>
+          </div>
+          <div class="valor temp" id="cajaTemp">
+            <div class="titulo">Temp</div>
+            <div class="numero pequeno" id="valorTemp">--</div>
+            <div class="unidad">°C</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controles">
+        <span>Simular en este paciente:</span>
+        <button class="escenario" data-escenario="normal">Normal</button>
+        <button class="escenario" data-escenario="taquicardia">Taquicardia</button>
+        <button class="escenario" data-escenario="bradicardia">Bradicardia</button>
+        <button class="escenario" data-escenario="hipoxia">Hipoxia</button>
+        <button id="btnSonido">🔇 Sonido</button>
+      </div>
+
+    </div>
+  </div>
+  <script src="script-central.js"></script>
+</body>
+</html>
