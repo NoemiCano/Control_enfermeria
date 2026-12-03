@@ -116,6 +116,7 @@ function actualizarLista() {
     tarjeta.classList.toggle('alarma', tieneAlguna(alarmas));
     tarjeta.classList.toggle('seleccionada', paciente === pacienteActual);
   });
+  console.log(pacientes);
 }
 
 lista.addEventListener('click', (evento) => {
